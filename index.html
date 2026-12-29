@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<!-- The page may only talk to its own site: photos cannot be sent anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Linmetra: размеры и подписи на фото</title>
+<meta name="description" content="Бесплатная разметка фотографий: размерные линии и подписи, экспорт в JPG в исходном разрешении. Фото не покидают устройство. Free photo dimension and annotation tool.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-title" content="Linmetra">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="start">
+
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#FFC400"/><g fill="none" stroke="#16213A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v18M26 7v18M9 16h14M12.5 12.5L9 16l3.500 3.500M19.500 12.500L23 16l-3.500 3.500"/></g></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="9.500" r="1.200"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 6l5 5-5 5M20 11H10a6 6 0 0 0-6 6v1"/></symbol>
+  <symbol id="i-rotl" viewBox="0 0 24 24"><path d="M5 4v5h5M5.500 9a7.500 7.500 0 1 1-1 5.500"/></symbol>
+  <symbol id="i-rotr" viewBox="0 0 24 24"><path d="M19 4v5h-5M18.500 9a7.500 7.500 0 1 0 1 5.500"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="19" cy="12" r="1.300"/></symbol>
+  <symbol id="i-dim" viewBox="0 0 24 24"><path d="M3 5v14M21 5v14M6 12h12M9 9l-3 3 3 3M15 9l3 3-3 3"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19L19 5M9 5h10v10"/></symbol>
+  <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/></symbol>
+  <symbol id="i-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="7.500"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+</svg>
+
+<section id="start">
+  <header class="start-head">
+    <span class="logo"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg><span>Linmetra</span></span>
+    <div class="lang" role="group" data-i18n-label="language">
+      <button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="hero-copy">
+      <h1><span data-i18n="h1a">Размечай.</span> <span data-i18n="h1b">Подписывай.</span> <span data-i18n="h1c">Сохраняй.</span></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary btn-lg" data-open><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg><span data-i18n="openPhoto">Выбрать фото</span></button>
+        <button type="button" class="btn btn-lg" id="btnSample" data-i18n="sample">Открыть пример</button>
+      </div>
+      <button type="button" class="restore" id="btnRestore" hidden>
+        <b data-i18n="restore"></b><small id="restoreInfo"></small>
+      </button>
+      <p class="drop-hint" data-i18n="dropHint"></p>
+      <p class="formats" data-i18n="formats"></p>
+      <button type="button" class="text-btn" data-open-project data-i18n="openProject"></button>
+    </div>
+    <figure class="demo">
+      <canvas id="demoCanvas" width="1200" height="900" role="img" data-i18n-label="demoAlt"></canvas>
+      <figcaption data-i18n="demoHint"></figcaption>
+    </figure>
+  </main>
+
+  <noscript><p class="noscript">Для работы Linmetra нужен JavaScript. Linmetra needs JavaScript to run.</p></noscript>
+
+  <footer class="start-foot">
+    <p data-i18n="privacy"></p>
+    <a href="https://github.com/T1desLuck/LINMETRA" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="repo">Репозиторий на GitHub</span></a>
+  </footer>
+</section>
+
+<section id="editor" hidden>
+  <header class="topbar">
+    <button type="button" class="logo" id="btnHome" data-i18n-label="home"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg><span>Linmetra</span></button>
+    <div class="group">
+      <button type="button" class="icon-btn" id="btnUndo" data-i18n-label="undo"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button>
+      <button type="button" class="icon-btn" id="btnRedo" data-i18n-label="redo"><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg></button>
+      <span class="rule wide-only"></span>
+      <button type="button" class="icon-btn wide-only" data-rotate="-1" data-i18n-label="rotateL"><svg class="ic" aria-hidden="true"><use href="#i-rotl"/></svg></button>
+      <button type="button" class="icon-btn wide-only" data-rotate="1" data-i18n-label="rotateR"><svg class="ic" aria-hidden="true"><use href="#i-rotr"/></svg></button>
+    </div>
+    <div class="spacer"></div>
+    <div class="lang wide-only" role="group" data-i18n-label="language">
+      <button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button>
+    </div>
+    <button type="button" class="icon-btn" id="btnMenu" aria-haspopup="true" aria-expanded="false" data-i18n-label="menu"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></button>
+    <button type="button" class="btn btn-primary" id="btnDownload" data-i18n-label="download"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span class="wide-only" data-i18n="download">Скачать JPG</span><span class="narrow-only">JPG</span></button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <div class="lang narrow-only" role="group" data-i18n-label="language">
+      <button type="button" data-lang="ru">Русский</button><button type="button" data-lang="en">English</button>
+    </div>
+    <button type="button" data-open data-i18n="newPhoto"></button>
+    <button type="button" class="narrow-only" data-rotate="-1" data-i18n="rotateL"></button>
+    <button type="button" class="narrow-only" data-rotate="1" data-i18n="rotateR"></button>
+    <button type="button" id="mSave" data-i18n="saveProject"></button>
+    <button type="button" data-open-project data-i18n="openProject"></button>
+    <label class="menu-row" id="mMatte" hidden><span data-i18n="matte"></span><input type="color" id="matteInput" value="#ffffff"></label>
+    <label class="menu-row"><span data-i18n="useName"></span><input type="checkbox" id="useName" role="switch"></label>
+    <button type="button" id="mInstall" hidden data-i18n="install"></button>
+    <button type="button" class="danger" id="mClear" data-i18n="clearAll"></button>
+  </div>
+
+  <div class="work">
+    <nav class="tools" data-i18n-label="tools">
+      <button type="button" class="tool tool-main" data-tool="dim" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-dim"/></svg><span data-i18n="toolDim"></span></button>
+      <button type="button" class="tool" data-tool="text" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-text"/></svg><span data-i18n="toolText"></span></button>
+      <button type="button" class="tool" data-tool="arrow" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="toolArrow"></span></button>
+      <button type="button" class="tool" data-tool="rect" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-rect"/></svg><span data-i18n="toolRect"></span></button>
+      <button type="button" class="tool" data-tool="ellipse" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-ellipse"/></svg><span data-i18n="toolEllipse"></span></button>
+    </nav>
+    <div class="stage" id="stageBox">
+      <canvas id="stage"></canvas>
+      <div class="hintbar" id="hintbar" role="status" hidden>
+        <span id="hintText"></span>
+        <button type="button" id="hintCancel" data-i18n="cancel"></button>
+      </div>
+    </div>
+    <aside class="inspector" id="inspector"></aside>
+  </div>
+
+  <footer class="status">
+    <span id="statusSize"></span>
+    <div class="zoom">
+      <button type="button" class="icon-btn" id="zoomOut" data-i18n-label="zoomOut"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <button type="button" id="zoomFit" data-i18n-label="fit">100%</button>
+      <button type="button" class="icon-btn" id="zoomIn" data-i18n-label="zoomIn"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+    <a href="https://github.com/T1desLuck/LINMETRA" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+  </footer>
+</section>
+
+<dialog id="confirm">
+  <form method="dialog">
+    <p id="confirmText"></p>
+    <div>
+      <button class="btn" value="no" data-i18n="cancel"></button>
+      <button class="btn btn-primary" value="yes" id="confirmYes"></button>
+    </div>
+  </form>
+</dialog>
+
+<div class="busy" id="busy" role="alert" hidden><div><i></i><span id="busyText"></span></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="dropveil" id="dropveil" hidden><span data-i18n="drop"></span></div>
+
+<input type="file" id="fileInput" accept="image/*,.heic,.heif,.tif,.tiff,.avif,.bmp,.webp" hidden>
+<input type="file" id="projectInput" accept=".linmetra,application/json" hidden>
+
+<script src="js/core.js"></script>
+<script src="js/jpeg.js"></script>
+<script src="js/io.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
