@@ -4,9 +4,11 @@
   const LM = window.LM;
 
   const ru = {
-    title: 'Linmetra: размеры и подписи на фото',
+    title: 'Linmetra: нанести размеры на фото онлайн бесплатно',
+    description: 'Бесплатный онлайн-инструмент: размерные линии, подписи и стрелки на фото. Без регистрации, фото не покидают устройство, JPG в исходном разрешении.',
+    guide: 'Как пользоваться', contact: 'Написать автору',
     h1a: 'Размечай.', h1b: 'Подписывай.', h1c: 'Сохраняй.',
-    lead: 'Поставьте две точки на фото, впишите размер и скачайте готовый JPG в исходном разрешении.',
+    lead: 'Нанесите размеры на фото онлайн: поставьте две точки, впишите число и скачайте JPG в исходном разрешении.',
     openPhoto: 'Выбрать фото',
     sample: 'Открыть пример',
     dropHint: 'Фото можно перетащить сюда или вставить из буфера: Ctrl+V.',
@@ -77,9 +79,11 @@
   };
 
   const en = {
-    title: 'Linmetra: dimensions and labels on photos',
+    title: 'Linmetra: add dimensions to photos online, free',
+    description: 'Free online tool to draw dimension lines, labels and arrows on photos. No sign-up, photos stay on your device, JPG export at full resolution.',
+    guide: 'How to use', contact: 'Contact the author',
     h1a: 'Mark up.', h1b: 'Label it.', h1c: 'Save it.',
-    lead: 'Place two points on a photo, type the size and download a ready JPG at the original resolution.',
+    lead: 'Add dimensions to a photo online: place two points, type the number and download a JPG at the original resolution.',
     openPhoto: 'Choose a photo',
     sample: 'Open the example',
     dropHint: 'You can also drop a photo here or paste it with Ctrl+V.',
@@ -152,7 +156,9 @@
   const dicts = { ru, en };
   const stored = LM.prefs.get('lang', null);
   const system = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
-  let lang = dicts[stored] ? stored : system.startsWith('ru') ? 'ru' : 'en';
+  /* links from the guide pages ask for their own language: ?lang=ru or ?lang=en */
+  const asked = new URLSearchParams(location.search).get('lang');
+  let lang = [asked, stored].find((l) => l === 'ru' || l === 'en') || (system.startsWith('ru') ? 'ru' : 'en');
 
   const t = (key, vars) => {
     let s = dicts[lang][key] ?? key;
@@ -164,6 +170,8 @@
   function apply(root = document) {
     document.documentElement.lang = lang;
     document.title = t('title');
+    document.querySelector('meta[name="description"]').content = t('description');
+    root.querySelectorAll('[data-guide]').forEach((el) => el.setAttribute('href', `${lang}/`));
     root.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
     root.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
     root.querySelectorAll('[data-i18n-label]').forEach((el) => {

@@ -5,11 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <!-- The page may only talk to its own site: photos cannot be sent anywhere. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Linmetra: размеры и подписи на фото</title>
-<meta name="description" content="Бесплатная разметка фотографий: размерные линии и подписи, экспорт в JPG в исходном разрешении. Фото не покидают устройство. Free photo dimension and annotation tool.">
+<title>Linmetra: нанести размеры на фото онлайн бесплатно</title>
+<meta name="description" content="Бесплатный онлайн-инструмент: размерные линии, подписи и стрелки на фото. Без регистрации, фото не покидают устройство, JPG в исходном разрешении.">
+<meta name="author" content="TIDESLUCK">
+<link rel="canonical" href="https://t1desluck.github.io/LINMETRA/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linmetra">
+<meta property="og:title" content="Linmetra: нанести размеры на фото онлайн бесплатно">
+<meta property="og:description" content="Бесплатный онлайн-инструмент: размерные линии, подписи и стрелки на фото. Без регистрации, фото не покидают устройство, JPG в исходном разрешении.">
+<meta property="og:url" content="https://t1desluck.github.io/LINMETRA/">
+<meta property="og:image" content="https://t1desluck.github.io/LINMETRA/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Linmetra: комната с размерами окна и двери, нанесёнными поверх картинки">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Linmetra: нанести размеры на фото онлайн бесплатно">
+<meta name="twitter:description" content="Бесплатный онлайн-инструмент: размерные линии, подписи и стрелки на фото. Без регистрации, фото не покидают устройство, JPG в исходном разрешении.">
+<meta name="twitter:image" content="https://t1desluck.github.io/LINMETRA/assets/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Linmetra",
+  "url": "https://t1desluck.github.io/LINMETRA/",
+  "description": "Бесплатный онлайн-инструмент: размерные линии, подписи и стрелки на фото. Без регистрации, фото не покидают устройство, JPG в исходном разрешении.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": ["ru", "en"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "image": "https://t1desluck.github.io/LINMETRA/assets/og-image.png",
+  "screenshot": "https://t1desluck.github.io/LINMETRA/assets/screen-desktop.png",
+  "author": { "@type": "Person", "name": "TIDESLUCK", "email": "mailto:tidesluck@icloud.com", "url": "https://github.com/T1desLuck" }
+}
+</script>
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-title" content="Linmetra">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/fonts.css">
@@ -48,7 +84,7 @@
   <main class="hero">
     <div class="hero-copy">
       <h1><span data-i18n="h1a">Размечай.</span> <span data-i18n="h1b">Подписывай.</span> <span data-i18n="h1c">Сохраняй.</span></h1>
-      <p class="lead" data-i18n="lead"></p>
+      <p class="lead" data-i18n="lead">Нанесите размеры на фото онлайн: поставьте две точки, впишите число и скачайте JPG в исходном разрешении.</p>
       <div class="hero-actions">
         <button type="button" class="btn btn-primary btn-lg" data-open><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg><span data-i18n="openPhoto">Выбрать фото</span></button>
         <button type="button" class="btn btn-lg" id="btnSample" data-i18n="sample">Открыть пример</button>
@@ -69,8 +105,15 @@
   <noscript><p class="noscript">Для работы Linmetra нужен JavaScript. Linmetra needs JavaScript to run.</p></noscript>
 
   <footer class="start-foot">
-    <p data-i18n="privacy"></p>
-    <a href="https://github.com/T1desLuck/LINMETRA" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="repo">Репозиторий на GitHub</span></a>
+    <div>
+      <p data-i18n="privacy">Фото обрабатываются на вашем устройстве и никуда не отправляются.</p>
+      <p class="copyright">© 2026 TIDESLUCK</p>
+    </div>
+    <nav class="foot-links">
+      <a href="ru/" data-guide data-i18n="guide">Как пользоваться</a>
+      <a href="mailto:tidesluck@icloud.com" data-i18n="contact">Написать автору</a>
+      <a href="https://github.com/T1desLuck/LINMETRA" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="repo">Репозиторий на GitHub</span></a>
+    </nav>
   </footer>
 </section>
 
@@ -104,6 +147,8 @@
     <label class="menu-row" id="mMatte" hidden><span data-i18n="matte"></span><input type="color" id="matteInput" value="#ffffff"></label>
     <label class="menu-row"><span data-i18n="useName"></span><input type="checkbox" id="useName" role="switch"></label>
     <button type="button" id="mInstall" hidden data-i18n="install"></button>
+    <a href="ru/" data-guide data-i18n="guide" target="_blank" rel="noopener"></a>
+    <a href="mailto:tidesluck@icloud.com" data-i18n="contact"></a>
     <button type="button" class="danger" id="mClear" data-i18n="clearAll"></button>
   </div>
 

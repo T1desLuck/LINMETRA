@@ -1,0 +1,10 @@
+/* AUTHOR */
+Nickname: TIDESLUCK
+GitHub: https://github.com/T1desLuck
+Contact and support: tidesluck@icloud.com
+
+/* SITE */
+Name: Linmetra
+Address: https://t1desluck.github.io/LINMETRA/
+Languages: Russian, English
+Built with: HTML, CSS, JavaScript; no frameworks, no server

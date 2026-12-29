@@ -1,0 +1,12 @@
+/* The how-to pages (ru/ and en/): plain reading layout on top of the site's styles. */
+body.guide { background: var(--surface); }
+.guide .start-head { max-width: 860px; margin: 0 auto; }
+.guide .logo, .guide .btn { text-decoration: none; }
+.guide main { max-width: 760px; margin: 0 auto; padding: 16px 16px 56px; font-size: 17px; line-height: 1.65; }
+.guide h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.08; }
+.guide h2 { margin: 44px 0 12px; font-size: 26px; line-height: 1.2; letter-spacing: -.02em; }
+.guide h3 { margin: 24px 0 4px; font-size: 18px; }
+.guide h3 + p { margin-top: 0; color: var(--ink-2); }
+.guide li { margin-bottom: 8px; }
+.guide li::marker { color: var(--ink-2); font-weight: 700; }
+.shot { display: block; width: 100%; height: auto; margin: 28px 0 0; border: 1px solid var(--line); border-radius: 14px; }

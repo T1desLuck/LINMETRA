@@ -1,0 +1,7 @@
+# Search engines read robots.txt only from the root of a domain, so while the site lives at
+# t1desluck.github.io/LINMETRA/ this file has no effect (everything is allowed anyway).
+# It starts working if the site moves to a domain of its own.
+User-agent: *
+Allow: /
+
+Sitemap: https://t1desluck.github.io/LINMETRA/sitemap.xml

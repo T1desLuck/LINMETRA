@@ -1,11 +1,14 @@
 /* Linmetra works without internet after the first visit.
    Fresh files are taken from the network when it is there, from the cache when it is not. */
-const CACHE = 'linmetra-v1';
+const CACHE = 'linmetra-v2';
 const FILES = [
   './',
   'index.html',
   'manifest.webmanifest',
+  'ru/',
+  'en/',
   'css/app.css',
+  'css/guide.css',
   'css/fonts.css',
   'js/app.js',
   'js/core.js',
